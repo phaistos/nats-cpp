@@ -45,11 +45,12 @@ namespace NatsCpp {
     jsCtx_Destroy(js);
   }
 
-  void NatsKv::get(std::string key, kvEntry** value) const {
-    kvStore_Get(value, kvs, key.c_str());
+  bool NatsKv::get(std::string key, kvEntry** value) const {
+    auto status = kvStore_Get(value, kvs, key.c_str());
+    return status == NATS_OK;
   }
 
-  void NatsKv::put(std::string key, kvEntry* value) const {
+  bool NatsKv::put(std::string key, kvEntry* value) const {
     throw std::runtime_error("Not implemented.");
   }
 }

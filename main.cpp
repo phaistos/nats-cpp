@@ -21,7 +21,7 @@ int main() {
       std::string single = kvEntry_ValueString(e);
 
       // handle a single entry
-      mykv.with_value("value", [](const void* ptr, size_t len) {
+      mykv.with_value(std::string("value"), [](const void* ptr, size_t len) {
         std::string v(static_cast<const char*>(ptr), len);
         std::cout << v << "\n";
       });
